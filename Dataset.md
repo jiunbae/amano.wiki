@@ -4,6 +4,5 @@
     - 3D Annotation: using amano labeling tool
 - Raw-dense: `436` dense annotation
     - 3D Annotation: using amano labeling tool (dense annotation)
-- Cylinder
+- Warping Image `15283`
     - 2D Annotation
-    - frontal 2D Annotation
