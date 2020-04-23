@@ -1,5 +1,7 @@
 Project **LibWarping** generate `LibWarping.lib` and `LibWarping.dll`, functions for warping image.
 
+This library includes `Calibration` and `Warp` class.
+
 Header define as follow:
 ```
 #ifdef BUILD_DLL
