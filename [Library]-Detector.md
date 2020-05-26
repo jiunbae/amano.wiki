@@ -17,9 +17,22 @@ struct LIB_DETECTION Box {
 	unsigned int frames_counter;
 };
 
-class LIB_DETECTION Detector;
+class LIB_DETECTION Detector {
+public:
+	torch::jit::script::Module network;
+	torch::Device device;
+	cv::Size size;
+	float confidence;
+	float refine;
 
-extern "C" LIB_DETECTION Detector * _stdcall DetectorInit(const char* filename, int AGpu);
+	Detector() 
+		: device(torch::DeviceType::CPU), 
+		size({ 300, 300 }), confidence(.01f), refine(.35f) {};
+	~Detector() {};
+};
+
+extern "C" LIB_DETECTION torch::Device _stdcall DetectorDevice(const char* filename);
+extern "C" LIB_DETECTION Detector * _stdcall DetectorInit(const char* filename, bool cuda = false);
 extern "C" LIB_DETECTION long _stdcall DetectorRelease(Detector * AHanlde);
 extern "C" LIB_DETECTION int _stdcall DetectorClassify(Detector * AHandle, const cv::Mat & AImage);
 extern "C" LIB_DETECTION std::vector<Box> * _stdcall DetectorDetect(Detector * AHandle, cv::Mat & AImage, bool refine = true);
@@ -27,5 +40,4 @@ extern "C" LIB_DETECTION std::vector<Box> * _stdcall DetectorDetectImage(Detecto
 extern "C" LIB_DETECTION std::vector<Box> * _stdcall DetectorDetectMat(Detector * AHandle, unsigned char* pArray, int nArraySize);
 extern "C" LIB_DETECTION long _stdcall DetectorSetParam(Detector * AHandle, int DSize_W = 0, int DSize_H = 0, float AConfidenceThreshold = .0f, float ARefineThreshold = .0f);
 extern "C" LIB_DETECTION long _stdcall DetectorGetObjectString(int AObj_idx, char* AObjName, int AObjSize);
-
 ```
